@@ -4,6 +4,9 @@ Hệ thống thu thập, xử lý và dự báo chất lượng không khí theo
 Hà Nội và TP.HCM. Xem kế hoạch chi tiết (phân công, timeline, outcome) tại
 [`docs/PLAN.md`](docs/PLAN.md).
 
+> **Project Description (bám sát đúng khung đề bài môn học — Title / Data sources / Requirements:
+> Collecting data, Storage requirement, Processing-analysis):** **[`docs/project_description.md`](docs/project_description.md)**.
+
 > **Chất lượng dữ liệu thu thập (yêu cầu đề bài "Collecting data: identify problems/challenges — missing
 > data, irregular data structure, heterogeneity"):** đo định lượng trên dữ liệu thật — tỷ lệ thiếu, dữ liệu
 > ngoài khoảng hợp lệ (kèm ví dụ trạm lỗi cảm biến cụ thể), tần suất báo cáo khác nhau giữa các trạm, cấu
