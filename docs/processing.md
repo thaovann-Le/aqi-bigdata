@@ -80,6 +80,9 @@ không cần đọc lại thời tiết từ Cassandra vì cả hai nguồn nằ
 
 ## 4. Xử lý dữ liệu thiếu và không đồng nhất
 
+> Số liệu định lượng đầy đủ (đo trên dữ liệu thật: tỷ lệ thiếu, số dòng ngoài khoảng theo từng thông số,
+> ví dụ trạm lỗi cảm biến cụ thể): [`docs/data_quality.md`](data_quality.md).
+
 | Vấn đề | Cách xử lý |
 |---|---|
 | `-999` của OpenAQ là "không có số đo" | Mọi giá trị ngoài khoảng hợp lệ thành null **trước** khi lấy trung bình, nên không kéo lệch giờ đó |

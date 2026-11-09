@@ -101,6 +101,8 @@ Tốc độ **xử lý** (đo trên máy chạy demo, `processing/_runtime/metri
 
 ## 4. Thách thức khi thu thập
 
+> Phân tích định lượng đầy đủ (số liệu đo thật, ví dụ cụ thể từng trạm lỗi): [`docs/data_quality.md`](data_quality.md).
+
 | Thách thức | Biểu hiện thực tế | Cách xử lý |
 |---|---|---|
 | Giới hạn số lượt gọi API | AQICN/OpenAQ đều giới hạn request; producer gọi theo chu kỳ cố định (10 phút), không gọi dồn dập | Lưu dữ liệu thô vào MinIO/Kafka trước khi xử lý, để không phải gọi lại API khi cần tính toán lại |
