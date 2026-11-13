@@ -82,6 +82,20 @@ Một lệnh dựng hạ tầng, nạp dữ liệu mẫu (lịch sử vào MinIO
 Dùng image còn tải được sau khi Bitnami và MinIO gỡ image khỏi Docker Hub. Chi tiết, cách kiểm tra kết quả và
 xử lý lỗi: [`processing/README.md`](processing/README.md).
 
+Cùng lệnh này còn chạy 3 service luôn bật (`restart: unless-stopped`), không cần mở terminal trên máy host:
+
+| Service | Việc làm |
+|---|---|
+| `producer` | Làm mới danh sách trạm OpenAQ (`history_openaq.py find`), rồi gọi AQICN/OpenAQ/Open-Meteo 10 phút/lần → Kafka |
+| `consumer` | Kafka → MinIO bucket `raw` (5 phút/lần hoặc 500 bản ghi) |
+| `ml-predict` | `ml/serving/predict.py --every-minutes 60`: dự báo AQI +24h mỗi giờ → bảng `forecasts` |
+
+`producer` cần `AQICN_API_TOKEN` và `OPENAQ_API_KEY` trong `.env` (để trống thì chỉ còn Open-Meteo). Chỉ để **một**
+producer chạy trên một Kafka, nếu không dữ liệu bị nhân đôi.
+
+Với volume còn từ trước, nên chạy `docker compose -f docker-compose.demo.yml up -d --no-deps producer consumer ml-predict`
+để không chạy lại `seed`/`job-history` (nạp lại toàn bộ lịch sử ~8 phút).
+
 ## Schema Cassandra
 
 Schema nằm ở [`infra/cassandra/schema.cql`](infra/cassandra/schema.cql): bảng `measurements`,
@@ -103,12 +117,19 @@ bản đồ vị trí trạm, AQI hiện tại mỗi thành phố (số lớn), 
 AQI theo giờ so sánh 2 thành phố, bảng cảnh báo, và dự báo so với thực tế. File gốc:
 [`infra/grafana/dashboards/aqi-overview.json`](infra/grafana/dashboards/aqi-overview.json).
 
-Các panel dùng CQL cố định dạng `ORDER BY ts DESC LIMIT N` (không dùng macro thời gian của plugin Cassandra
-vì chưa xác minh được cú pháp macro trên phiên bản plugin cài qua `GF_INSTALL_PLUGINS`) — nghĩa là thanh chọn
-khung thời gian của Grafana **không** lọc lại các panel này; muốn xem khoảng dài/ngắn hơn thì sửa `LIMIT`
-trong từng target của panel (Edit panel → chọn target → sửa CQL).
+Hai panel đường ("Xu hướng AQI theo giờ", "Dự báo so với thực tế") lọc theo khung thời gian đang chọn trên Grafana
+bằng macro `$__timeFrom` / `$__timeTo` của plugin Cassandra (dạng không có ngoặc; `$__timeFrom()` báo lỗi cú pháp),
+kèm `ORDER BY ... ASC` vì plugin trả sai thứ tự khi `DESC LIMIT` lớn. Chọn khung bất kỳ từ 2021 đến nay đều xem
+được, nhưng nên giữ ≤ 1 tháng: plugin trả mỗi dòng thành một frame nên khung dài tải chậm. Hai điểm cách nhau quá
+2 giờ không được nối, nên khoảng không có dữ liệu hiện thành chỗ trống. Khung mặc định là `now-7d` đến `now+1d`
+để thấy dự báo của 24 giờ tới. Các panel còn lại (AQI hiện tại, bảng trạm, cảnh báo) vẫn dùng `DESC LIMIT N` cố định.
+
+Bản đồ trạm lấy tọa độ từ datasource TestData (`infra/grafana/provisioning/datasources/testdata.yml`, nội dung
+CSV sinh từ `processing/reference/stations.csv`) vì Cassandra không lưu tọa độ trạm. Nền bản đồ là ArcGIS: máy chủ
+OpenStreetMap không truy cập được từ một số mạng, CARTO yêu cầu API key.
 
 Nếu panel nào hiện "No data" hoặc lỗi query sau khi Grafana mở lên lần đầu: mở panel đó → Edit → kiểm tra ô
 CQL có hiển thị đúng không (field `query`/`target` trong JSON — tùy phiên bản plugin đọc field nào); nếu
-trống, dán lại câu CQL trong mô tả panel (icon (i) ở góc) vào ô query. Panel "Dự báo so với thực tế" sẽ trống
-cho tới khi `ml/serving` (vai D) chạy và ghi vào bảng `forecasts`.
+trống, dán lại câu CQL trong mô tả panel (icon (i) ở góc) vào ô query. Đường dự báo trong panel "Dự báo so với
+thực tế" chỉ có từ lúc `ml-predict` bắt đầu chạy, và mỗi điểm nằm ở 24 giờ sau lúc dự báo; dự báo giai đoạn test
+10–12/2025 (`model_name` hậu tố `_backtest`) do `ml/serving/backfill_forecasts.py` ghi.

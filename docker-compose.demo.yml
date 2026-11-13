@@ -268,6 +268,68 @@ services:
         done
     restart: unless-stopped
 
+  # ---------------------------------------------------------------- Thu thập real-time (B) và dự báo hằng giờ (D)
+  # Chạy độc lập với máy host: producer gọi API 10 phút/lần -> Kafka, consumer chép Kafka -> MinIO `raw`,
+  # ml-predict dự báo AQI +24h mỗi giờ -> bảng `forecasts`. Khóa API lấy từ .env (AQICN_API_TOKEN, OPENAQ_API_KEY).
+  producer:
+    image: python:3.12-slim
+    container_name: aqi-demo-producer
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment: &ingest-env
+      KAFKA_BOOTSTRAP: kafka:9092
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      AQICN_TOKEN: ${AQICN_API_TOKEN:-}
+      OPENAQ_KEY: ${OPENAQ_API_KEY:-}
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    working_dir: /repo/ingestion
+    volumes:
+      - ./:/repo
+    # Làm mới openaq_locations.json trước (producer chỉ gọi trạm OpenAQ có số liệu trong 3 ngày gần nhất)
+    command: ["sh", "-c", "pip install -q --root-user-action=ignore -r requirements.txt tzdata && (python history_openaq.py find > /dev/null || true) && python producer.py"]
+    networks: [aqi-net]
+    restart: unless-stopped
+
+  consumer:
+    image: python:3.12-slim
+    container_name: aqi-demo-consumer
+    depends_on:
+      kafka:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    environment: *ingest-env
+    working_dir: /repo/ingestion
+    volumes:
+      - ./:/repo
+    command: ["sh", "-c", "pip install -q --root-user-action=ignore -r requirements.txt tzdata && python consumer_minio.py"]
+    networks: [aqi-net]
+    restart: unless-stopped
+
+  ml-predict:
+    image: python:3.12-slim
+    container_name: aqi-demo-ml-predict
+    depends_on:
+      cassandra:
+        condition: service_healthy
+    environment:
+      CASSANDRA_HOST: cassandra
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    working_dir: /repo
+    volumes:
+      - ./:/repo:ro
+    # xgboost-cpu: cùng định dạng mô hình với xgboost, không kéo theo thư viện GPU (~200 MB)
+    command: ["sh", "-c", "pip install -q --root-user-action=ignore pandas numpy scikit-learn xgboost-cpu cassandra-driver requests && python ml/serving/predict.py --every-minutes 60"]
+    networks: [aqi-net]
+    restart: unless-stopped
+
   # ---------------------------------------------------------------- Grafana
   grafana:
     image: grafana/grafana:10.4.2

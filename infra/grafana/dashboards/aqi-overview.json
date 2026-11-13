@@ -4,71 +4,136 @@
   "schemaVersion": 39,
   "version": 1,
   "editable": true,
-  "tags": ["aqi", "bigdata"],
+  "tags": [
+    "aqi",
+    "bigdata"
+  ],
   "timezone": "Asia/Ho_Chi_Minh",
-  "time": { "from": "now-7d", "to": "now" },
+  "time": {
+    "from": "now-7d",
+    "to": "now+1d"
+  },
   "refresh": "5m",
   "panels": [
     {
       "id": 1,
       "type": "geomap",
       "title": "Vị trí trạm quan trắc",
-      "description": "Vị trí tĩnh các trạm AQICN (Hà Nội) và tâm 2 thành phố (nguồn mô hình Open-Meteo luôn có dữ liệu). Giá trị AQI theo thời gian thực xem ở panel 'AQI hiện tại' và bảng trạm bên cạnh — plugin Cassandra không hỗ trợ join nên bản đồ này không tự tô màu theo AQI.",
-      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 9 },
-      "datasource": { "type": "datasource", "uid": "grafana" },
+      "description": "Vị trí các trạm trong bảng tham chiếu processing/reference/stations.csv (AQICN Hà Nội và OpenAQ Hà Nội/TP.HCM), nạp qua datasource TestData. Trạm AQICN và OpenAQ cách nhau <= 300 m là cùng một trạm vật lý (physical_id). Bản đồ không tô màu theo AQI vì plugin Cassandra không hỗ trợ join với tọa độ.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata_aqi"
+      },
       "targets": [
-        { "refId": "A", "datasource": { "type": "datasource", "uid": "grafana" }, "queryType": "randomWalk", "hide": true }
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata_aqi"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "name,station_id,city,lat,lon\nHanoi  Vietnam (Hà Nội),aqicn:1583,hanoi,21.0491,105.8831\nUnited Nations International School of Hanoi  Vietnam (Trường Quốc tế Liên Hợp Quốc Hà Nội),aqicn:8688,hanoi,21.0811211,105.8180306\nHà Nội/Chi cục BVMT  Vietnam,aqicn:13026,hanoi,21.01525,105.80013\nHà Nội/UBND P. Minh Khai  Bắc Từ Liêm  Vietnam,aqicn:13251,hanoi,21.04975,105.74187"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata_aqi"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "name,station_id,city,lat,lon\nSPARTAN - Vietnam Acad. Sci.,openaq:18,hanoi,21.048,105.8\nUS Diplomatic Post: Hanoi,openaq:2539,hanoi,21.02177,105.819002\nHanoi,openaq:7441,hanoi,21.021939,105.818806\nnồng độ pm,openaq:307169,hanoi,21.027764483,105.834159739\nSPARTAN - Vietnam Acad. Sci.,openaq:1285357,hanoi,21.0478,105.8\nAn Khánh,openaq:2161290,hanoi,21.0024,105.7181\nCầu Diễn,openaq:2161291,hanoi,21.0398,105.7652\nSố 46  phố Lưu Quang Vũ,openaq:2161292,hanoi,21.0152,105.7999\nChúc Sơn,openaq:2161293,hanoi,20.92,105.7123\nCung thiếu nhi,openaq:2161294,hanoi,21.0284,105.8556\nĐầm Trấu,openaq:2161295,hanoi,21.0119,105.8644\nĐào Duy Từ,openaq:2161296,hanoi,21.0354,105.8529\nĐông Kinh Nghĩa Thục,openaq:2161298,hanoi,21.032,105.8515\nHàng Đậu,openaq:2161299,hanoi,21.0399,105.8473\nHoàn Kiếm,openaq:2161300,hanoi,21.0263,105.8515\nKhương Trung,openaq:2161301,hanoi,20.9949,105.8167\nKim Bài,openaq:2161302,hanoi,20.858,105.7656\nKim Liên,openaq:2161303,hanoi,21.0074,105.8358\nLê Trực,openaq:2161304,hanoi,21.0327,105.8329\nLiên Quan,openaq:2161305,hanoi,21.056,105.578\nMinh Khai - Bắc Từ Liêm,openaq:2161306,hanoi,21.05,105.74\nMỹ Đình,openaq:2161307,hanoi,21.0269,105.7731\nPhạm Văn Đồng,openaq:2161308,hanoi,21.05,105.782\nPháp Vân,openaq:2161309,hanoi,20.9481,105.8493\nQuảng Phú Cầu,openaq:2161310,hanoi,20.7793,105.7851\nSài Sơn,openaq:2161311,hanoi,21.0167,105.6478\nSóc Sơn,openaq:2161312,hanoi,21.2575,105.8514\nTân Mai,openaq:2161313,hanoi,20.9883,105.8549\nTây Hồ Tây,openaq:2161314,hanoi,21.0563,105.7974\nTây Mỗ,openaq:2161315,hanoi,21.0058,105.7485\nThành Công,openaq:2161316,hanoi,21.0197,105.8147\nThanh Xuân - Sóc Sơn,openaq:2161317,hanoi,21.2287,105.7583\nTứ Liên,openaq:2161318,hanoi,21.0639,105.8338\nVân Đình,openaq:2161319,hanoi,20.7339,105.7703\nVân Hà,openaq:2161320,hanoi,21.1476,105.9159\nVăn Quán,openaq:2161321,hanoi,20.972,105.7856\nVõng La,openaq:2161322,hanoi,21.1105,105.7605\nXuân Mai,openaq:2161323,hanoi,20.8994,105.5773\n556 Nguyễn Văn Cừ,openaq:4946811,hanoi,21.0491,105.8831\nCông viên Nhân Chính - Khuất Duy Tiến,openaq:4946812,hanoi,21.0031,105.7947\nSố 1 đường Giải Phóng - phường Bạch Mai - ĐHBK ,openaq:4946813,hanoi,21.0052,105.8418\nOceanPark,openaq:6123215,hanoi,20.9933,105.9441\nUS Diplomatic Post: Ho Chi Minh City,openaq:2446,hcm,10.783041,106.700722\nUS Diplomatic Post: Ho Chi Minh City,openaq:7440,hcm,10.782773,106.700035\noutdoor,openaq:268816,hcm,10.694526659,106.721235998\noutdoor2,openaq:268821,hcm,10.694870278,106.721544452\nod3,openaq:268929,hcm,10.694685455,106.721574962\nod5,openaq:268935,hcm,10.715946249,106.729752682\nod6,openaq:268937,hcm,10.694870278,106.721540764\nCMT8,openaq:3276359,hcm,10.78533,106.67029\nTrường Đại học Khoa học Tự nhiên  ĐHQG-HCM  Cơ sở Linh Trung.,openaq:4743591,hcm,10.876939,106.797617\nCare Centre,openaq:6068138,hcm,10.774491,106.661026\nVNUHCMUS CAMPUS 1,openaq:6273386,hcm,10.761968,106.682582\nNgoai phong,openaq:6473874,hcm,10.844841172,106.794992387\nLầu 2 VP ngoài nhà,openaq:6475641,hcm,10.8437064,106.7952085\nNgoai nha,openaq:6477970,hcm,10.8437064,106.7952085\nNgoai nha,openaq:6477971,hcm,10.8437064,106.7952085\nNgoai phong,openaq:6497944,hcm,10.851956346,106.772126891\n2E5 nn,openaq:6529522,hcm,10.847022698,106.794313453\nPhong nuoc nn,openaq:6529523,hcm,10.846920949,106.794846542\nE5nn,openaq:6531525,hcm,10.846996684,106.794217564"
+        }
       ],
       "options": {
-        "view": { "id": "fit" },
-        "controls": { "showZoom": true, "mouseWheelZoom": true, "showAttribution": true },
-        "basemap": { "type": "osm-standard", "name": "Bản đồ", "config": {} },
+        "view": {
+          "id": "coords",
+          "lat": 16.0,
+          "lon": 106.0,
+          "zoom": 5
+        },
+        "controls": {
+          "showZoom": true,
+          "mouseWheelZoom": true,
+          "showAttribution": true
+        },
+        "basemap": {
+          "type": "esri-xyz",
+          "name": "Bản đồ (ArcGIS)",
+          "config": {
+            "server": "streets"
+          }
+        },
         "layers": [
           {
             "type": "markers",
-            "name": "Trạm AQICN - Hà Nội",
-            "config": {
-              "style": {
-                "size": { "fixed": 8 },
-                "color": { "fixed": "#1f78c1" },
-                "symbol": { "fixed": "img/icons/marker/circle.svg" },
-                "textConfig": { "fontSize": 12, "offsetY": -10 }
-              },
-              "showLegend": true
+            "name": "Trạm OpenAQ",
+            "filterData": {
+              "id": "byRefId",
+              "options": "B"
             },
-            "location": { "mode": "geojson" },
-            "data": {
-              "type": "FeatureCollection",
-              "features": [
-                { "type": "Feature", "geometry": { "type": "Point", "coordinates": [105.8831, 21.0491] }, "properties": { "name": "Hà Nội trạm 1583 (aqicn:1583)" } },
-                { "type": "Feature", "geometry": { "type": "Point", "coordinates": [105.8180306, 21.0811211] }, "properties": { "name": "UNIS Hà Nội (aqicn:8688)" } },
-                { "type": "Feature", "geometry": { "type": "Point", "coordinates": [105.80013, 21.01525] }, "properties": { "name": "Chi cục BVMT (aqicn:13026)" } },
-                { "type": "Feature", "geometry": { "type": "Point", "coordinates": [105.74187, 21.04975] }, "properties": { "name": "UBND P. Minh Khai (aqicn:13251)" } }
-              ]
-            }
+            "location": {
+              "mode": "coords",
+              "latitude": "lat",
+              "longitude": "lon"
+            },
+            "config": {
+              "showLegend": true,
+              "style": {
+                "size": {
+                  "fixed": 6
+                },
+                "color": {
+                  "fixed": "#2ca02c"
+                },
+                "opacity": 0.85,
+                "symbol": {
+                  "fixed": "img/icons/marker/circle.svg",
+                  "mode": "fixed"
+                }
+              }
+            },
+            "tooltip": true
           },
           {
             "type": "markers",
-            "name": "Tâm thành phố (nguồn mô hình)",
-            "config": {
-              "style": {
-                "size": { "fixed": 14 },
-                "color": { "fixed": "#d62728" },
-                "symbol": { "fixed": "img/icons/marker/star.svg" },
-                "textConfig": { "fontSize": 13, "offsetY": -12 }
-              },
-              "showLegend": true
+            "name": "Trạm AQICN (Hà Nội)",
+            "filterData": {
+              "id": "byRefId",
+              "options": "A"
             },
-            "location": { "mode": "geojson" },
-            "data": {
-              "type": "FeatureCollection",
-              "features": [
-                { "type": "Feature", "geometry": { "type": "Point", "coordinates": [105.8412, 21.0245] }, "properties": { "name": "Hà Nội (model:hanoi)" } },
-                { "type": "Feature", "geometry": { "type": "Point", "coordinates": [106.6296, 10.823] }, "properties": { "name": "TP.HCM (model:hcm)" } }
-              ]
-            }
+            "location": {
+              "mode": "coords",
+              "latitude": "lat",
+              "longitude": "lon"
+            },
+            "config": {
+              "showLegend": true,
+              "style": {
+                "size": {
+                  "fixed": 10
+                },
+                "color": {
+                  "fixed": "#1f78c1"
+                },
+                "opacity": 0.85,
+                "symbol": {
+                  "fixed": "img/icons/marker/square.svg",
+                  "mode": "fixed"
+                }
+              }
+            },
+            "tooltip": true
           }
-        ]
+        ],
+        "tooltip": {
+          "mode": "details"
+        }
       }
     },
     {
@@ -76,12 +141,23 @@
       "type": "stat",
       "title": "AQI hiện tại - Hà Nội",
       "description": "Nguồn mô hình CAMS (Open-Meteo), luôn có dữ liệu. station_id = model:hanoi",
-      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
-      "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "hadesarchitect-cassandra-datasource",
+        "uid": "cassandra_aqi"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
           "query": "SELECT ts, aqi FROM aqi.measurements WHERE city = 'hanoi' AND station_id = 'model:hanoi' ORDER BY ts DESC LIMIT 1",
@@ -94,12 +170,30 @@
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "value": null, "color": "green" },
-              { "value": 51, "color": "yellow" },
-              { "value": 101, "color": "orange" },
-              { "value": 151, "color": "red" },
-              { "value": 201, "color": "purple" },
-              { "value": 301, "color": "dark-red" }
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 51,
+                "color": "yellow"
+              },
+              {
+                "value": 101,
+                "color": "orange"
+              },
+              {
+                "value": 151,
+                "color": "red"
+              },
+              {
+                "value": 201,
+                "color": "purple"
+              },
+              {
+                "value": 301,
+                "color": "dark-red"
+              }
             ]
           }
         },
@@ -108,7 +202,12 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/aqi/" }
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/aqi/"
+        }
       }
     },
     {
@@ -116,12 +215,23 @@
       "type": "stat",
       "title": "AQI hiện tại - TP.HCM",
       "description": "Nguồn mô hình CAMS (Open-Meteo), luôn có dữ liệu. station_id = model:hcm",
-      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
-      "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "hadesarchitect-cassandra-datasource",
+        "uid": "cassandra_aqi"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
           "query": "SELECT ts, aqi FROM aqi.measurements WHERE city = 'hcm' AND station_id = 'model:hcm' ORDER BY ts DESC LIMIT 1",
@@ -134,12 +244,30 @@
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "value": null, "color": "green" },
-              { "value": 51, "color": "yellow" },
-              { "value": 101, "color": "orange" },
-              { "value": 151, "color": "red" },
-              { "value": 201, "color": "purple" },
-              { "value": 301, "color": "dark-red" }
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 51,
+                "color": "yellow"
+              },
+              {
+                "value": 101,
+                "color": "orange"
+              },
+              {
+                "value": 151,
+                "color": "red"
+              },
+              {
+                "value": 201,
+                "color": "purple"
+              },
+              {
+                "value": 301,
+                "color": "dark-red"
+              }
             ]
           }
         },
@@ -148,7 +276,12 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/aqi/" }
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/aqi/"
+        }
       }
     },
     {
@@ -156,13 +289,29 @@
       "type": "table",
       "title": "Trạm AQICN (Hà Nội) - giá trị mới nhất",
       "description": "Mỗi target ứng với 1 trạm AQICN cố định (xem ingestion/stations.json). Trạm OpenAQ không đưa vào đây vì danh sách trạm đang hoạt động thay đổi theo thời gian (xem producer.py).",
-      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 5 },
-      "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
-      "transformations": [{ "id": "merge", "options": {} }],
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 5
+      },
+      "datasource": {
+        "type": "hadesarchitect-cassandra-datasource",
+        "uid": "cassandra_aqi"
+      },
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        }
+      ],
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
           "query": "SELECT station_id, ts, aqi, pm25 FROM aqi.measurements WHERE city = 'hanoi' AND station_id = 'aqicn:1583' ORDER BY ts DESC LIMIT 1",
@@ -170,7 +319,10 @@
         },
         {
           "refId": "B",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
           "query": "SELECT station_id, ts, aqi, pm25 FROM aqi.measurements WHERE city = 'hanoi' AND station_id = 'aqicn:8688' ORDER BY ts DESC LIMIT 1",
@@ -178,7 +330,10 @@
         },
         {
           "refId": "C",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
           "query": "SELECT station_id, ts, aqi, pm25 FROM aqi.measurements WHERE city = 'hanoi' AND station_id = 'aqicn:13026' ORDER BY ts DESC LIMIT 1",
@@ -186,7 +341,10 @@
         },
         {
           "refId": "D",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
           "query": "SELECT station_id, ts, aqi, pm25 FROM aqi.measurements WHERE city = 'hanoi' AND station_id = 'aqicn:13251' ORDER BY ts DESC LIMIT 1",
@@ -194,26 +352,53 @@
         }
       ],
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "aqi" },
+            "matcher": {
+              "id": "byName",
+              "options": "aqi"
+            },
             "properties": [
               {
                 "id": "custom.cellOptions",
-                "value": { "type": "color-background" }
+                "value": {
+                  "type": "color-background"
+                }
               },
               {
                 "id": "thresholds",
                 "value": {
                   "mode": "absolute",
                   "steps": [
-                    { "value": null, "color": "green" },
-                    { "value": 51, "color": "yellow" },
-                    { "value": 101, "color": "orange" },
-                    { "value": 151, "color": "red" },
-                    { "value": 201, "color": "purple" },
-                    { "value": 301, "color": "dark-red" }
+                    {
+                      "value": null,
+                      "color": "green"
+                    },
+                    {
+                      "value": 51,
+                      "color": "yellow"
+                    },
+                    {
+                      "value": 101,
+                      "color": "orange"
+                    },
+                    {
+                      "value": 151,
+                      "color": "red"
+                    },
+                    {
+                      "value": 201,
+                      "color": "purple"
+                    },
+                    {
+                      "value": 301,
+                      "color": "dark-red"
+                    }
                   ]
                 }
               }
@@ -227,49 +412,123 @@
       "id": 5,
       "type": "timeseries",
       "title": "Xu hướng AQI theo giờ - so sánh Hà Nội / TP.HCM",
-      "description": "daily_agg, period_type='hour', data_basis='model' (chuỗi mô hình CAMS, liên tục, không có khoảng trống). 12 giờ gần nhất. LIMIT cố ý giữ nhỏ (<=15): plugin hadesarchitect-cassandra-datasource trả sai thứ tự/trộn dữ liệu cũ-mới khi ORDER BY ... DESC LIMIT > ~15 (lỗi phân trang của plugin, đã kiểm chứng bằng cqlsh trực tiếp cho kết quả đúng) — xem README mục Lỗi thường gặp.",
-      "gridPos": { "x": 0, "y": 9, "w": 24, "h": 8 },
-      "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
-      "transformations": [{ "id": "merge", "options": {} }],
+      "description": "daily_agg, period_type='hour', data_basis='model' (chuỗi mô hình CAMS, liên tục, không có khoảng trống). 12 giờ gần nhất. LIMIT cố ý giữ nhỏ (<=15): plugin hadesarchitect-cassandra-datasource trả sai thứ tự/trộn dữ liệu cũ-mới khi ORDER BY ... DESC LIMIT > ~15 (lỗi phân trang của plugin, đã kiểm chứng bằng cqlsh trực tiếp cho kết quả đúng) — xem README mục Lỗi thường gặp. Lấy Lọc theo khung thời gian đang chọn trên Grafana ($__timeFrom / $__timeTo của plugin Cassandra), nên chọn khung bất kỳ từ 2021 đến nay đều xem được; nên giữ khung <= 1 tháng vì plugin trả mỗi dòng thành một frame. Chỉ nối hai điểm cách nhau dưới 2 giờ (insertNulls + spanNulls = 2 giờ), để khoảng không có dữ liệu hiện thành chỗ trống thay vì đường thẳng.",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "hadesarchitect-cassandra-datasource",
+        "uid": "cassandra_aqi"
+      },
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        }
+      ],
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
-          "query": "SELECT period_start, avg_aqi AS aqi_hanoi FROM aqi.daily_agg WHERE city = 'hanoi' AND period_type = 'hour' AND data_basis = 'model' ORDER BY period_start DESC LIMIT 12",
-          "target": "SELECT period_start, avg_aqi AS aqi_hanoi FROM aqi.daily_agg WHERE city = 'hanoi' AND period_type = 'hour' AND data_basis = 'model' ORDER BY period_start DESC LIMIT 12"
+          "query": "SELECT period_start, avg_aqi AS aqi_hanoi FROM aqi.daily_agg WHERE city = 'hanoi' AND period_type = 'hour' AND data_basis = 'model' AND period_start >= $__timeFrom AND period_start <= $__timeTo ORDER BY period_start ASC",
+          "target": "SELECT period_start, avg_aqi AS aqi_hanoi FROM aqi.daily_agg WHERE city = 'hanoi' AND period_type = 'hour' AND data_basis = 'model' AND period_start >= $__timeFrom AND period_start <= $__timeTo ORDER BY period_start ASC"
         },
         {
           "refId": "B",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
-          "query": "SELECT period_start, avg_aqi AS aqi_hcm FROM aqi.daily_agg WHERE city = 'hcm' AND period_type = 'hour' AND data_basis = 'model' ORDER BY period_start DESC LIMIT 12",
-          "target": "SELECT period_start, avg_aqi AS aqi_hcm FROM aqi.daily_agg WHERE city = 'hcm' AND period_type = 'hour' AND data_basis = 'model' ORDER BY period_start DESC LIMIT 12"
+          "query": "SELECT period_start, avg_aqi AS aqi_hcm FROM aqi.daily_agg WHERE city = 'hcm' AND period_type = 'hour' AND data_basis = 'model' AND period_start >= $__timeFrom AND period_start <= $__timeTo ORDER BY period_start ASC",
+          "target": "SELECT period_start, avg_aqi AS aqi_hcm FROM aqi.daily_agg WHERE city = 'hcm' AND period_type = 'hour' AND data_basis = 'model' AND period_start >= $__timeFrom AND period_start <= $__timeTo ORDER BY period_start ASC"
         }
       ],
       "fieldConfig": {
-        "defaults": { "unit": "none", "custom": { "drawStyle": "line", "lineWidth": 2, "spanNulls": true } },
+        "defaults": {
+          "unit": "none",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "spanNulls": 7200000,
+            "showPoints": "auto",
+            "insertNulls": 7200000
+          }
+        },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "aqi_hanoi" }, "properties": [{ "id": "displayName", "value": "Hà Nội" }] },
-          { "matcher": { "id": "byName", "options": "aqi_hcm" }, "properties": [{ "id": "displayName", "value": "TP.HCM" }] }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aqi_hanoi"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Hà Nội"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aqi_hcm"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "TP.HCM"
+              }
+            ]
+          }
         ]
       },
-      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
     },
     {
       "id": 6,
       "type": "table",
       "title": "Cảnh báo (alerts) - 50 gần nhất mỗi thành phố",
       "description": "alerts: sinh khi AQI của trạm đo (không tính số mô hình) > 150 (US AQI, mức Unhealthy).",
-      "gridPos": { "x": 0, "y": 17, "w": 12, "h": 8 },
-      "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
-      "transformations": [{ "id": "merge", "options": {} }],
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "hadesarchitect-cassandra-datasource",
+        "uid": "cassandra_aqi"
+      },
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        }
+      ],
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
           "query": "SELECT city, ts, station_id, aqi, level, message FROM aqi.alerts WHERE city = 'hanoi' ORDER BY ts DESC LIMIT 50",
@@ -277,7 +536,10 @@
         },
         {
           "refId": "B",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
           "query": "SELECT city, ts, station_id, aqi, level, message FROM aqi.alerts WHERE city = 'hcm' ORDER BY ts DESC LIMIT 50",
@@ -285,18 +547,54 @@
         }
       ],
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "level" },
+            "matcher": {
+              "id": "byName",
+              "options": "level"
+            },
             "properties": [
-              { "id": "custom.cellOptions", "value": { "type": "color-background" } },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
               {
                 "id": "mappings",
                 "value": [
-                  { "type": "value", "options": { "unhealthy": { "color": "red", "index": 0 } } },
-                  { "type": "value", "options": { "very_unhealthy": { "color": "purple", "index": 1 } } },
-                  { "type": "value", "options": { "hazardous": { "color": "dark-red", "index": 2 } } }
+                  {
+                    "type": "value",
+                    "options": {
+                      "unhealthy": {
+                        "color": "red",
+                        "index": 0
+                      }
+                    }
+                  },
+                  {
+                    "type": "value",
+                    "options": {
+                      "very_unhealthy": {
+                        "color": "purple",
+                        "index": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "value",
+                    "options": {
+                      "hazardous": {
+                        "color": "dark-red",
+                        "index": 2
+                      }
+                    }
+                  }
                 ]
               }
             ]
@@ -309,54 +607,160 @@
       "id": 7,
       "type": "timeseries",
       "title": "Dự báo so với thực tế (AQI +24h)",
-      "description": "forecasts.predicted_aqi (D, ghi bằng ml/serving/backfill_forecasts.py cho giai đoạn test 10-12/2025) vs daily_agg đo thực tế (data_basis='measured'). Khung 20-31/12/2025: forecasts chỉ có cho giai đoạn test, không phủ đến hiện tại (chưa có luồng real-time liên tục để dự báo 'bây giờ'). Dùng ORDER BY ASC + WHERE theo khoảng ngày thay vì DESC LIMIT lớn: plugin hadesarchitect-cassandra-datasource trả sai thứ tự/trộn dữ liệu cũ-mới khi ORDER BY ... DESC LIMIT > ~15 (lỗi phân trang của plugin, ASC không bị) — xem README mục Lỗi thường gặp.",
-      "gridPos": { "x": 12, "y": 17, "w": 12, "h": 8 },
-      "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
-      "transformations": [{ "id": "merge", "options": {} }],
+      "description": "forecasts.predicted_aqi (ml/serving/predict.py ghi hằng giờ) so với daily_agg đo thực tế (data_basis='measured'), Lọc theo khung thời gian đang chọn trên Grafana ($__timeFrom / $__timeTo của plugin Cassandra), nên chọn khung bất kỳ từ 2021 đến nay đều xem được; nên giữ khung <= 1 tháng vì plugin trả mỗi dòng thành một frame. Dùng ORDER BY ASC + WHERE theo thời gian thay vì DESC LIMIT lớn: plugin hadesarchitect-cassandra-datasource trả sai thứ tự khi ORDER BY ... DESC LIMIT > ~15. Dự báo giai đoạn test 2025 (model_name có hậu tố _backtest) vẫn nằm trong bảng, xem bằng cách đổi khoảng thời gian trong CQL.",
+      "gridPos": {
+        "x": 12,
+        "y": 17,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "hadesarchitect-cassandra-datasource",
+        "uid": "cassandra_aqi"
+      },
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        }
+      ],
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
-          "query": "SELECT forecast_for, predicted_aqi AS pred_hanoi FROM aqi.forecasts WHERE city = 'hanoi' AND forecast_for >= '2025-12-20' AND forecast_for < '2026-01-01' ORDER BY forecast_for ASC",
-          "target": "SELECT forecast_for, predicted_aqi AS pred_hanoi FROM aqi.forecasts WHERE city = 'hanoi' AND forecast_for >= '2025-12-20' AND forecast_for < '2026-01-01' ORDER BY forecast_for ASC"
+          "query": "SELECT forecast_for, predicted_aqi AS pred_hanoi FROM aqi.forecasts WHERE city = 'hanoi' AND forecast_for >= $__timeFrom AND forecast_for <= $__timeTo ORDER BY forecast_for ASC",
+          "target": "SELECT forecast_for, predicted_aqi AS pred_hanoi FROM aqi.forecasts WHERE city = 'hanoi' AND forecast_for >= $__timeFrom AND forecast_for <= $__timeTo ORDER BY forecast_for ASC"
         },
         {
           "refId": "B",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
-          "query": "SELECT period_start AS forecast_for, avg_aqi AS meas_hanoi FROM aqi.daily_agg WHERE city = 'hanoi' AND period_type = 'hour' AND data_basis = 'measured' AND period_start >= '2025-12-20' AND period_start < '2026-01-01' ORDER BY period_start ASC",
-          "target": "SELECT period_start AS forecast_for, avg_aqi AS meas_hanoi FROM aqi.daily_agg WHERE city = 'hanoi' AND period_type = 'hour' AND data_basis = 'measured' AND period_start >= '2025-12-20' AND period_start < '2026-01-01' ORDER BY period_start ASC"
+          "query": "SELECT period_start AS forecast_for, avg_aqi AS meas_hanoi FROM aqi.daily_agg WHERE city = 'hanoi' AND period_type = 'hour' AND data_basis = 'measured' AND period_start >= $__timeFrom AND period_start <= $__timeTo ORDER BY period_start ASC",
+          "target": "SELECT period_start AS forecast_for, avg_aqi AS meas_hanoi FROM aqi.daily_agg WHERE city = 'hanoi' AND period_type = 'hour' AND data_basis = 'measured' AND period_start >= $__timeFrom AND period_start <= $__timeTo ORDER BY period_start ASC"
         },
         {
           "refId": "C",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
-          "query": "SELECT forecast_for, predicted_aqi AS pred_hcm FROM aqi.forecasts WHERE city = 'hcm' AND forecast_for >= '2025-12-20' AND forecast_for < '2026-01-01' ORDER BY forecast_for ASC",
-          "target": "SELECT forecast_for, predicted_aqi AS pred_hcm FROM aqi.forecasts WHERE city = 'hcm' AND forecast_for >= '2025-12-20' AND forecast_for < '2026-01-01' ORDER BY forecast_for ASC"
+          "query": "SELECT forecast_for, predicted_aqi AS pred_hcm FROM aqi.forecasts WHERE city = 'hcm' AND forecast_for >= $__timeFrom AND forecast_for <= $__timeTo ORDER BY forecast_for ASC",
+          "target": "SELECT forecast_for, predicted_aqi AS pred_hcm FROM aqi.forecasts WHERE city = 'hcm' AND forecast_for >= $__timeFrom AND forecast_for <= $__timeTo ORDER BY forecast_for ASC"
         },
         {
           "refId": "D",
-          "datasource": { "type": "hadesarchitect-cassandra-datasource", "uid": "cassandra_aqi" },
+          "datasource": {
+            "type": "hadesarchitect-cassandra-datasource",
+            "uid": "cassandra_aqi"
+          },
           "rawQuery": true,
           "queryType": "query",
-          "query": "SELECT period_start AS forecast_for, avg_aqi AS meas_hcm FROM aqi.daily_agg WHERE city = 'hcm' AND period_type = 'hour' AND data_basis = 'measured' AND period_start >= '2025-12-20' AND period_start < '2026-01-01' ORDER BY period_start ASC",
-          "target": "SELECT period_start AS forecast_for, avg_aqi AS meas_hcm FROM aqi.daily_agg WHERE city = 'hcm' AND period_type = 'hour' AND data_basis = 'measured' AND period_start >= '2025-12-20' AND period_start < '2026-01-01' ORDER BY period_start ASC"
+          "query": "SELECT period_start AS forecast_for, avg_aqi AS meas_hcm FROM aqi.daily_agg WHERE city = 'hcm' AND period_type = 'hour' AND data_basis = 'measured' AND period_start >= $__timeFrom AND period_start <= $__timeTo ORDER BY period_start ASC",
+          "target": "SELECT period_start AS forecast_for, avg_aqi AS meas_hcm FROM aqi.daily_agg WHERE city = 'hcm' AND period_type = 'hour' AND data_basis = 'measured' AND period_start >= $__timeFrom AND period_start <= $__timeTo ORDER BY period_start ASC"
         }
       ],
       "fieldConfig": {
-        "defaults": { "unit": "none", "custom": { "drawStyle": "line", "lineWidth": 2, "spanNulls": true } },
+        "defaults": {
+          "unit": "none",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "spanNulls": 7200000,
+            "showPoints": "auto",
+            "insertNulls": 7200000
+          }
+        },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "pred_hanoi" }, "properties": [{ "id": "displayName", "value": "Dự báo - Hà Nội" }, { "id": "custom.lineStyle", "value": { "fill": "dash", "dash": [10, 10] } }] },
-          { "matcher": { "id": "byName", "options": "meas_hanoi" }, "properties": [{ "id": "displayName", "value": "Thực tế - Hà Nội" }] },
-          { "matcher": { "id": "byName", "options": "pred_hcm" }, "properties": [{ "id": "displayName", "value": "Dự báo - TP.HCM" }, { "id": "custom.lineStyle", "value": { "fill": "dash", "dash": [10, 10] } }] },
-          { "matcher": { "id": "byName", "options": "meas_hcm" }, "properties": [{ "id": "displayName", "value": "Thực tế - TP.HCM" }] }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pred_hanoi"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Dự báo - Hà Nội"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "meas_hanoi"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Thực tế - Hà Nội"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pred_hcm"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Dự báo - TP.HCM"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "meas_hcm"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Thực tế - TP.HCM"
+              }
+            ]
+          }
         ]
       },
-      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
     }
   ]
 }

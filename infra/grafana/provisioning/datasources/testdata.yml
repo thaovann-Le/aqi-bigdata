@@ -1,0 +1,10 @@
+apiVersion: 1
+
+# Datasource TestData có sẵn trong Grafana: panel "Vị trí trạm quan trắc" dùng kịch bản CSV content
+# để cấp tọa độ trạm (lấy từ processing/reference/stations.csv), vì Cassandra không lưu tọa độ trạm.
+datasources:
+  - name: TestData
+    uid: testdata_aqi
+    type: grafana-testdata-datasource
+    access: proxy
+    editable: true
